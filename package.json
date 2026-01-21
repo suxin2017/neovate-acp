@@ -1,0 +1,43 @@
+{
+  "name": "@neovate/acp",
+  "version": "0.1.0",
+  "description": "ACP (Agent Client Protocol) plugin for Neovate Code",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsx ./src/index.ts",
+    "build": "rm -rf dist && bun build src/index.ts --outfile dist/index.mjs --target=node && tsc --emitDeclarationOnly --declarationDir dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run typecheck && npm run test && npm run build"
+  },
+  "keywords": [
+    "neovate",
+    "acp",
+    "agent-client-protocol",
+    "plugin"
+  ],
+  "author": "neovate team",
+  "license": "MIT",
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.13.0",
+    "@types/ws": "^8.18.1",
+    "portfinder": "^1.0.38",
+    "ws": "^8.19.0",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "^3.0.4",
+    "@neovate/code": "^0.25.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  }
+}
